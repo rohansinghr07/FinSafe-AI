@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - FinSafe AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .stat-card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shield-check"></i> FinSafe AI
+            </a>
+
+            <div class="ms-auto">
+                <a href="/apply" class="btn btn-outline-light btn-sm me-2">Apply</a>
+                <a href="/dashboard" class="btn btn-outline-light btn-sm">Dashboard</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <h2 class="fw-bold mb-4">Analytics Dashboard</h2>
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-3">
+                    <h6>Total Applications</h6>
+                    <h2>{{ total_apps }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-3">
+                    <h6>Approval Rate</h6>
+                    <h2 class="text-success">{{ approval_rate }}%</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-3">
+                    <h6>Avg Default Probability</h6>
+                    <h2 class="text-warning">{{ avg_default_prob }}%</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5>Risk Distribution</h5>
+
+                <div class="row text-center mt-3">
+
+                    <div class="col-md-4">
+                        <h6 class="text-success">Low Risk</h6>
+                        <h3>{{ low_risk }}</h3>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-warning">Medium Risk</h6>
+                        <h3>{{ medium_risk }}</h3>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-danger">High Risk</h6>
+                        <h3>{{ high_risk }}</h3>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5>Risk Distribution (Visualization)</h5>
+
+                <div style="max-width: 400px; height: 300px; margin: auto;">
+                    <canvas id="riskChart"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5>Fairness Analysis (Gender Approval Rate)</h5>
+
+                <p>Male Approval Rate: <strong>{{ male_rate }}%</strong></p>
+                <p>Female Approval Rate: <strong>{{ female_rate }}%</strong></p>
+                <p>Fairness Gap: <strong>{{ fairness_gap }}%</strong></p>
+
+                {% if fairness_gap < 10 %} <div class="alert alert-success mt-3">
+                    Model shows good gender fairness.
+            </div>
+            {% else %}
+            <div class="alert alert-warning mt-3">
+                Potential bias detected. Review model.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5>Recent Applications</h5>
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Credit Amount</th>
+                        <th>Risk</th>
+                        <th>Decision</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for app in recent_apps %}
+                    <tr>
+                        <td>{{ app.id }}</td>
+                        <td>{{ app.credit_amount }}</td>
+
+                        <td>
+                            {% if app.risk == "Low Risk" %}
+                            <span class="badge bg-success">Low</span>
+                            {% elif app.risk == "Medium Risk" %}
+                            <span class="badge bg-warning">Medium</span>
+                            {% else %}
+                            <span class="badge bg-danger">High</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ app.decision }}</td>
+                        <td>{{ app.created_at.strftime("%Y-%m-%d") }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+        const lowRisk = {{ low_risk | tojson }};
+        const mediumRisk = {{ medium_risk | tojson }};
+        const highRisk = {{ high_risk | tojson }};
+
+        const ctx = document.getElementById('riskChart');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                datasets: [{
+                    data: [lowRisk, mediumRisk, highRisk],
+                    backgroundColor: [
+                        '#198754',
+                        '#ffc107',
+                        '#dc3545'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

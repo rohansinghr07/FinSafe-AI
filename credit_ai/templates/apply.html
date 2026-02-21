@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - FinSafe AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shield-check"></i> FinSafe AI
+            </a>
+
+            <a href="/dashboard" class="btn btn-outline-light btn-sm">
+                Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5">
+
+                <h3 class="fw-bold text-primary mb-4">Loan Application</h3>
+
+                <form action="/predict" method="POST">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label>Age</label>
+                            <input type="number" name="Age" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Job (0 = unemployed, 3 = highly skilled)</label>
+                            <input type="number" name="Job" min="0" max="3" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Credit Amount</label>
+                            <input type="number" name="Credit amount" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Duration (Months)</label>
+                            <input type="number" name="Duration" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Sex</label>
+                            <select name="Sex" class="form-control" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Housing</label>
+                            <select name="Housing" class="form-control" required>
+                                <option value="own">Own</option>
+                                <option value="rent">Rent</option>
+                                <option value="free">Free</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Saving Accounts</label>
+                            <select name="Saving accounts" class="form-control" required>
+                                <option value="little">Little</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="quite rich">Quite Rich</option>
+                                <option value="rich">Rich</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Checking Account</label>
+                            <select name="Checking account" class="form-control" required>
+                                <option value="little">Little</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="rich">Rich</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Purpose</label>
+                            <select name="Purpose" class="form-control" required>
+                                <option value="car">Car</option>
+                                <option value="furniture/equipment">Furniture</option>
+                                <option value="radio/TV">Radio/TV</option>
+                                <option value="business">Business</option>
+                                <option value="education">Education</option>
+                                <option value="repairs">Repairs</option>
+                                <option value="vacation/others">Vacation/Others</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-primary btn-lg">
+                            Analyze Risk
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
